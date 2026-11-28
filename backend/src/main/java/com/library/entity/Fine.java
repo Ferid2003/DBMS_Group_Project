@@ -4,7 +4,6 @@ import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
-/** Table fines. Overdue fines are created by the trg_loans_after_return trigger. */
 @Entity
 @Table(name = "fines")
 public class Fine {

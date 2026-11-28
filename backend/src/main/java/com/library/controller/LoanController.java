@@ -10,7 +10,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
-/** The loan ledger: lend (check out), return, renew, history. */
 @RestController
 @RequestMapping("/api/loans")
 public class LoanController {
@@ -23,7 +22,6 @@ public class LoanController {
         this.auth = auth;
     }
 
-    /** memberId is only used when a librarian lends to someone else. */
     public record CheckoutRequest(@NotNull(message = "Choose a book.") Integer bookId, Integer memberId) { }
 
     @GetMapping

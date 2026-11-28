@@ -10,7 +10,6 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 
-/** Fines: list and pay. Overdue fines are created automatically by the return trigger. */
 @Service
 public class FineService {
 
@@ -34,7 +33,6 @@ public class FineService {
         return fines.findUnpaid().stream().map(this::toRow).toList();
     }
 
-    /** Members pay their own fines (simulated payment); librarians record payment for anyone. */
     @Transactional
     public FineRow pay(int fineId, Member viewer) {
         Fine f = fines.findWithMember(fineId).orElseThrow(() -> ApiException.notFound("This fine does not exist."));

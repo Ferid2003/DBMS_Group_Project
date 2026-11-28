@@ -6,7 +6,6 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import java.util.List;
 
-/** Reads the view v_book_catalog. The pattern is a lower-case LIKE pattern such as "%dickens%". */
 public interface BookCatalogViewRepository extends JpaRepository<BookCatalogView, Integer> {
 
     @Query("""

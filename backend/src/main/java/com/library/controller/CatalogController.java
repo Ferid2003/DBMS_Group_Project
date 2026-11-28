@@ -7,7 +7,6 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.Map;
 
-/** Catalog search, book page, categories and home-page numbers. */
 @RestController
 @RequestMapping("/api")
 public class CatalogController {

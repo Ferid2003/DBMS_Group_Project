@@ -4,7 +4,6 @@ import jakarta.persistence.*;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
 
-/** Table reservations (holds). Status: pending, ready, fulfilled, cancelled, expired. */
 @Entity
 @Table(name = "reservations")
 public class Reservation {
@@ -47,7 +46,6 @@ public class Reservation {
 
     public boolean isActive() { return PENDING.equals(status) || READY.equals(status); }
 
-    /** Cancelling releases the set-aside copy; the CHECK constraint allows copy_id to stay for history. */
     public void cancel() { this.status = CANCELLED; }
 
     public Integer getReservationId() { return reservationId; }

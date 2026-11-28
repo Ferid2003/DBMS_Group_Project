@@ -14,10 +14,6 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 import java.util.Locale;
 
-/**
- * The simplest possible login: e-mail + BCrypt password, and the member id
- * kept in the server-side HTTP session (cookie JSESSIONID). No OAuth, no JWT.
- */
 @Service
 public class AuthService {
 
@@ -67,7 +63,7 @@ public class AuthService {
                 .orElseThrow(() -> ApiException.badRequest("membershipTypeId", "Please choose a card type."));
         String phone = (r.phone() == null || r.phone().isBlank()) ? null : r.phone().trim();
         Member m = new Member(r.fullName().trim(), email, encoder.encode(r.password()), phone, type);
-        return members.saveAndFlush(m);   // CHECK constraints / UNIQUE run now, inside this transaction
+        return members.saveAndFlush(m);
     }
 
     @Transactional(readOnly = true)
@@ -79,7 +75,6 @@ public class AuthService {
         return m;
     }
 
-    /** The signed-in member, or 401. */
     @Transactional(readOnly = true)
     public Member currentMember(HttpSession session) {
         Object id = session == null ? null : session.getAttribute(SESSION_KEY);
@@ -90,7 +85,6 @@ public class AuthService {
                 .orElseThrow(() -> ApiException.unauthorized("Please sign in first."));
     }
 
-    /** The signed-in librarian, or 403. */
     @Transactional(readOnly = true)
     public Member requireLibrarian(HttpSession session) {
         Member m = currentMember(session);
@@ -118,14 +112,12 @@ public class AuthService {
         return email == null ? "" : email.trim().toLowerCase(Locale.ROOT);
     }
 
-    /** "Murad Hasanov" -> "Murad H." (how other members' names are shown). */
     public static String shortName(String fullName) {
         if (fullName == null || fullName.isBlank()) return "";
         String[] parts = fullName.trim().split("\\s+");
         return parts.length == 1 ? parts[0] : parts[0] + " " + parts[parts.length - 1].charAt(0) + ".";
     }
 
-    /** Full name for librarians and for yourself, short name for everybody else. */
     public static String visibleName(Member viewer, Integer ownerId, String ownerFullName) {
         boolean full = viewer.isLibrarian() || viewer.getMemberId().equals(ownerId);
         return full ? ownerFullName : shortName(ownerFullName);

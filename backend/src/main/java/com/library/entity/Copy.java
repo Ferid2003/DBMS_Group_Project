@@ -4,7 +4,6 @@ import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
-/** Table copies: a physical item. Its availability comes from {@link CopyStatusView}. */
 @Entity
 @Table(name = "copies")
 public class Copy {

@@ -2,10 +2,6 @@ package com.library.service;
 
 import org.springframework.http.HttpStatus;
 
-/**
- * An error the user should see, with the HTTP status to send.
- * {@code field} (optional) tells the UI which form field to highlight.
- */
 public class ApiException extends RuntimeException {
 
     private final HttpStatus status;

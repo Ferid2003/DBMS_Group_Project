@@ -8,7 +8,6 @@ import java.time.LocalDate;
 import java.util.*;
 import java.util.stream.Collectors;
 
-/** Finding books: search, categories, the book page and the home-page numbers. */
 @Service
 public class CatalogService {
 
@@ -123,7 +122,6 @@ public class CatalogService {
         return new BookDetail(book, authors, copyList, borrowers, myLoan, myHold, canPlaceHold);
     }
 
-    /** Numbers for "Today at a glance". */
     @Transactional(readOnly = true)
     public Map<String, Object> stats() {
         return circulation.libraryStats();

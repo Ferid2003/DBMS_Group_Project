@@ -4,7 +4,6 @@ import jakarta.persistence.*;
 import org.hibernate.annotations.Immutable;
 import java.time.LocalDate;
 
-/** Read-only mapping of the view v_book_catalog (one row per title with live copy counts). */
 @Entity
 @Immutable
 @Table(name = "v_book_catalog")

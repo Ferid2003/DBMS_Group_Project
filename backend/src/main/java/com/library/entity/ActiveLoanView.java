@@ -5,7 +5,6 @@ import org.hibernate.annotations.Immutable;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
-/** Read-only mapping of the view v_active_loans (books that are out, with overdue maths). */
 @Entity
 @Immutable
 @Table(name = "v_active_loans")

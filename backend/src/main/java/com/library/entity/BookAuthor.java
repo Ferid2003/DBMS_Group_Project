@@ -4,11 +4,6 @@ import jakarta.persistence.*;
 import java.io.Serializable;
 import java.util.Objects;
 
-/**
- * Table book_authors: the junction table that resolves the many-to-many
- * relationship between books and authors. It carries its own attribute
- * (author_order), so it is mapped as an entity with a composite key.
- */
 @Entity
 @Table(name = "book_authors")
 public class BookAuthor {
@@ -34,7 +29,6 @@ public class BookAuthor {
     public Author getAuthor() { return author; }
     public Short getAuthorOrder() { return authorOrder; }
 
-    /** Composite primary key (book_id, author_id). */
     @Embeddable
     public static class Key implements Serializable {
         @Column(name = "book_id")

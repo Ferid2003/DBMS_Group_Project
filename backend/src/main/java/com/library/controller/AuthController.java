@@ -11,7 +11,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
-/** Register, sign in, sign out, "who am I". */
 @RestController
 @RequestMapping("/api")
 public class AuthController {
@@ -54,7 +53,6 @@ public class AuthController {
         return auth.account(auth.currentMember(session).getMemberId());
     }
 
-    /** A fresh session id on every sign-in (prevents session fixation). */
     private static void startSession(HttpServletRequest request, Member m) {
         HttpSession old = request.getSession(false);
         if (old != null) old.invalidate();

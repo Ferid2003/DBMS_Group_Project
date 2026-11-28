@@ -17,20 +17,11 @@ import org.springframework.web.servlet.resource.NoResourceFoundException;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/**
- * Turns every failure into JSON: {"error": "...", "field": "...", "fields": {...}}.
- *
- * Database failures are the interesting part: when a trigger, CHECK, UNIQUE
- * or FOREIGN KEY rejects a statement, PostgreSQL aborts the statement, Spring
- * rolls the whole @Transactional method back, and here the PostgreSQL
- * SQLSTATE decides the HTTP status while the message is shown to the user.
- */
 @RestControllerAdvice
 public class ApiExceptionHandler {
 
     private static final Logger log = LoggerFactory.getLogger(ApiExceptionHandler.class);
 
-    /** Friendlier text for the constraints a user can realistically hit from the UI. */
     private static final Map<String, String> CONSTRAINT_MESSAGES = Map.of(
             "uq_members_email", "This email already has a library card. Try signing in.",
             "ux_loans_one_open_per_copy", "This copy is already out on loan.",
@@ -72,8 +63,8 @@ public class ApiExceptionHandler {
         }
         String state = pg.getSQLState() == null ? "" : pg.getSQLState();
         HttpStatus status = switch (state) {
-            case "P0001", "23505" -> HttpStatus.CONFLICT;   // business rule (RAISE EXCEPTION) / duplicate
-            case "23514", "23502", "23503", "22P02", "22001" -> HttpStatus.BAD_REQUEST; // CHECK / NOT NULL / FK / bad value
+            case "P0001", "23505" -> HttpStatus.CONFLICT;
+            case "23514", "23502", "23503", "22P02", "22001" -> HttpStatus.BAD_REQUEST;
             default -> HttpStatus.INTERNAL_SERVER_ERROR;
         };
         if (status == HttpStatus.INTERNAL_SERVER_ERROR) {

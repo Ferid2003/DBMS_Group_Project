@@ -3,7 +3,6 @@ package com.library.entity;
 import jakarta.persistence.*;
 import java.time.LocalDate;
 
-/** Table books: a title (bibliographic record). Physical items are {@link Copy}. */
 @Entity
 @Table(name = "books")
 public class Book {

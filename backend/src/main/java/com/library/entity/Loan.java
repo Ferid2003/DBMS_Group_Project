@@ -3,11 +3,6 @@ package com.library.entity;
 import jakarta.persistence.*;
 import java.time.LocalDate;
 
-/**
- * Table loans. New loans, returns and renewals are made by the database
- * functions fn_checkout / fn_return_loan / fn_renew_loan (see
- * CirculationRepository), so every business rule is applied in one place.
- */
 @Entity
 @Table(name = "loans")
 public class Loan {

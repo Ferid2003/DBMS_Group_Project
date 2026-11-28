@@ -12,7 +12,6 @@ import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.util.List;
 
-/** Holds (reservations): place, cancel, list. When a hold may be placed is decided by a DB trigger. */
 @Service
 public class ReservationService {
 
@@ -39,7 +38,6 @@ public class ReservationService {
     public HoldRow place(int bookId, Member viewer) {
         Book book = books.findById(bookId)
                 .orElseThrow(() -> ApiException.notFound("This book is not in the catalog."));
-        // saveAndFlush sends the INSERT now, so trg_reservations_before_insert runs inside this transaction
         Reservation r = reservations.saveAndFlush(new Reservation(book, viewer));
         return toRow(r);
     }
@@ -59,7 +57,7 @@ public class ReservationService {
         r.cancel();
         reservations.saveAndFlush(r);
         if (wasReady && copyId != null) {
-            circulation.promoteNextReservation(copyId);   // the set-aside copy goes to the next person waiting
+            circulation.promoteNextReservation(copyId);
         }
         return toRow(r);
     }

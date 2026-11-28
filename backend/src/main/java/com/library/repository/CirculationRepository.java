@@ -6,12 +6,6 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Map;
 
-/**
- * Calls the PL/pgSQL workflow functions from 04_views_routines.sql.
- * The database checks every lending rule inside those functions and their
- * triggers, so the Java code cannot bypass a rule by mistake.
- * JdbcTemplate shares the JPA connection and transaction (JpaTransactionManager).
- */
 @Repository
 public class CirculationRepository {
 

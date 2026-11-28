@@ -3,7 +3,6 @@ package com.library.entity;
 import jakarta.persistence.*;
 import java.time.LocalDate;
 
-/** Table members: card holders and librarians. */
 @Entity
 @Table(name = "members")
 public class Member {

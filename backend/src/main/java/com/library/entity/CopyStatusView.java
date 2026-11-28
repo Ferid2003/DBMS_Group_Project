@@ -4,7 +4,6 @@ import jakarta.persistence.*;
 import org.hibernate.annotations.Immutable;
 import java.time.LocalDate;
 
-/** Read-only mapping of the view v_copy_status (state of every physical copy). */
 @Entity
 @Immutable
 @Table(name = "v_copy_status")
@@ -43,7 +42,6 @@ public class CopyStatusView {
     @Column(name = "ready_until")
     private LocalDate readyUntil;
 
-    /** available, on_loan, on_hold, repair, lost or withdrawn */
     private String state;
 
     public Integer getCopyId() { return copyId; }

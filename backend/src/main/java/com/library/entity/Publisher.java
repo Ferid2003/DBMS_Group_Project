@@ -2,7 +2,6 @@ package com.library.entity;
 
 import jakarta.persistence.*;
 
-/** Table publishers. */
 @Entity
 @Table(name = "publishers")
 public class Publisher {

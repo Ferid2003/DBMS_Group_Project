@@ -23,7 +23,6 @@ public class FineController {
         return fines.mine(auth.currentMember(session));
     }
 
-    /** Librarian desk: every unpaid fine. */
     @GetMapping("/unpaid")
     public List<FineService.FineRow> unpaid(HttpSession session) {
         auth.requireLibrarian(session);

@@ -3,7 +3,6 @@ package com.library.entity;
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 
-/** Table membership_types: lending policy (limits, loan period, fine rate). */
 @Entity
 @Table(name = "membership_types")
 public class MembershipType {

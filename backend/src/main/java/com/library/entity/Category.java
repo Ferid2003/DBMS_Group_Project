@@ -2,7 +2,6 @@ package com.library.entity;
 
 import jakarta.persistence.*;
 
-/** Table categories (catalog sections). */
 @Entity
 @Table(name = "categories")
 public class Category {

@@ -8,7 +8,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
-/** Librarian tools for member cards. */
 @Service
 public class MemberService {
 
@@ -25,7 +24,6 @@ public class MemberService {
         return accounts.findAllByOrderByRoleDescFullNameAsc();
     }
 
-    /** Suspend or reinstate a member's card ("active" / "suspended"). */
     @Transactional
     public MemberAccountView setStatus(int memberId, String status, Member librarian) {
         if (!"active".equals(status) && !"suspended".equals(status)) {

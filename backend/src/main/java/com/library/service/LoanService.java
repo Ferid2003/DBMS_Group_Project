@@ -14,11 +14,6 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
-/**
- * Lending, returning and renewing. Each public method is ONE database
- * transaction: if the stored function raises an error, everything done in
- * the method is rolled back and the error message reaches the UI.
- */
 @Service
 public class LoanService {
 
@@ -52,7 +47,6 @@ public class LoanService {
     public record HistoryRow(Integer loanId, Integer bookId, String title, LocalDate loanedOn, LocalDate dueOn,
                              LocalDate returnedOn, boolean late) { }
 
-    /** filter: "all" (default), "overdue" or "mine". */
     @Transactional(readOnly = true)
     public List<LoanRow> list(String filter, Member viewer) {
         List<ActiveLoanView> rows = switch (filter == null ? "all" : filter) {
@@ -63,10 +57,6 @@ public class LoanService {
         return rows.stream().map(l -> toRow(l, viewer)).toList();
     }
 
-    /**
-     * Lend a book. Members borrow for themselves; a librarian may lend to any member.
-     * fn_checkout picks the copy and its trigger checks limits, fines, holds, card status.
-     */
     @Transactional
     public CheckoutResult checkout(int bookId, Integer forMemberId, Member viewer) {
         int target = viewer.getMemberId();
@@ -85,7 +75,6 @@ public class LoanService {
                 AuthService.visibleName(viewer, l.getMemberId(), l.getMemberName()));
     }
 
-    /** Return a book. Members return their own; librarians return anyone's. Fines are made by a trigger. */
     @Transactional
     public ReturnResult returnLoan(int loanId, Member viewer) {
         ActiveLoanView l = activeLoans.findById(loanId)

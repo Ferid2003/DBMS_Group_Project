@@ -9,7 +9,6 @@ import jakarta.validation.constraints.NotBlank;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
-/** Librarian only: see every card and suspend / reinstate members. */
 @RestController
 @RequestMapping("/api/members")
 public class MemberController {

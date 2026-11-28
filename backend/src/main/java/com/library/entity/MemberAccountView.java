@@ -5,7 +5,6 @@ import org.hibernate.annotations.Immutable;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
-/** Read-only mapping of the view v_member_account (totals + "may this member borrow?"). */
 @Entity
 @Immutable
 @Table(name = "v_member_account")
