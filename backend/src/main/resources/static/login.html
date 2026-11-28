@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in – Old Reading Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Lora:wght@400;500;600;700&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/login.js"></script>
+</head>
+<body>
+<div class="page" data-seed="41">
+<div class="wrap">
+  <div id="shell"></div>
+
+  <main class="auth-main">
+    <section class="auth-intro">
+      <h1 class="h1-auth">Welcome back.</h1>
+      <p>Sign in with your email and password to find books and see your loans.</p>
+      <div id="heroBook"></div>
+    </section>
+
+    <section aria-labelledby="signin" class="auth-form-col">
+      <div id="shakeBox">
+        <div class="sheet roomy dogear flipA">
+          <div id="formState">
+            <div class="kicker">Member sign in</div>
+            <h2 id="signin">Sign in</h2>
+            <form id="form" novalidate>
+              <div class="field">
+                <label for="email" class="label">Email address</label>
+                <input id="email" class="input" type="text" inputmode="email" autocomplete="email" placeholder="name@mail.com">
+                <div id="emailErr"></div>
+              </div>
+              <div class="field" style="margin-bottom:26px">
+                <label for="pw" class="label">Password</label>
+                <input id="pw" class="input" type="password" autocomplete="current-password">
+                <div id="pwErr"></div>
+              </div>
+              <button class="btn big" type="submit" id="submit">Sign in</button>
+              <div id="formErr"></div>
+            </form>
+            <p class="after">New to the library? <a href="register.html" style="font-weight:600">Get your library card</a></p>
+            <div class="demo-box">
+              Demo cards (password <strong>library123</strong>):<br>
+              member <strong>leyla.aliyeva@example.com</strong><br>
+              librarian <strong>librarian@example.com</strong>
+            </div>
+          </div>
+
+          <div id="doneState" hidden>
+            <div class="kicker">Member sign in</div>
+            <h2>You are in.</h2>
+            <div class="stamp tilt8" style="margin:6px 0 20px;font-size:26px;padding:4px 16px;background:transparent">Welcome back</div>
+            <p style="margin:0 0 24px">Signed in as <strong id="doneEmail"></strong>.</p>
+            <a class="btn big" href="index.html" id="enter">Enter the library</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+</div>
+</body>
+</html>

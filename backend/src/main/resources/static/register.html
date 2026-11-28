@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get a library card – Old Reading Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Lora:wght@400;500;600;700&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/register.js"></script>
+</head>
+<body>
+<div class="page" data-seed="52">
+<div class="wrap">
+  <div id="shell"></div>
+
+  <main class="auth-main top">
+    <section class="auth-intro">
+      <h1 class="h1-auth">Get your library card.</h1>
+      <p style="margin:0 0 32px">Tell us a little about yourself. It takes less than a minute, and then you can borrow books.</p>
+      <div id="newCard"></div>
+    </section>
+
+    <section aria-labelledby="reg" class="auth-form-col">
+      <div id="shakeBox">
+        <div class="sheet roomy dogear flipA">
+          <div id="formState">
+            <div class="kicker">New member</div>
+            <h2 id="reg">Create your account</h2>
+            <form id="form" novalidate>
+              <div id="fields"></div>
+              <fieldset class="radio-chips field" id="types">
+                <legend>Card type</legend>
+              </fieldset>
+              <div id="typeErr" style="margin:-8px 0 16px"></div>
+              <button class="btn big" type="submit" id="submit" style="margin-top:6px">Get my library card</button>
+              <div id="formErr"></div>
+            </form>
+            <p class="after">Already a member? <a href="login.html" style="font-weight:600">Sign in</a></p>
+          </div>
+
+          <div id="doneState" hidden>
+            <div class="kicker">New member</div>
+            <h2>All done.</h2>
+            <p style="margin:0 0 26px">Your card is ready. You can now find and borrow books.</p>
+            <a class="btn big" href="index.html" id="enter">Enter the library</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My library card – Old Reading Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Lora:wght@400;500;600;700&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/account.js"></script>
+</head>
+<body>
+<div class="page" data-seed="52">
+<div class="wrap">
+  <div id="shell"></div>
+
+  <h1 class="h1">My library card</h1>
+  <p class="lead">Everything on your card in one place: the books you have, your holds and any fines.</p>
+
+  <div class="account-top" id="top"><p class="loading">Finding your card…</p></div>
+
+  <section aria-labelledby="withMe" class="page-section">
+    <h2 id="withMe" class="section-title tight">Books with me</h2>
+    <ul class="plain-list" id="myLoans"><li class="loading">…</li></ul>
+  </section>
+
+  <section aria-labelledby="holds" class="page-section">
+    <h2 id="holds" class="section-title tight">My holds</h2>
+    <ul class="plain-list" id="myHolds"><li class="loading">…</li></ul>
+  </section>
+
+  <section aria-labelledby="fines" class="page-section">
+    <h2 id="fines" class="section-title tight">Fines</h2>
+    <ul class="plain-list" id="myFines"><li class="loading">…</li></ul>
+  </section>
+
+  <section aria-labelledby="history" class="page-section">
+    <h2 id="history" class="section-title tight">Reading history</h2>
+    <ul class="plain-list" id="myHistory"><li class="loading">…</li></ul>
+  </section>
+</div>
+</div>
+</body>
+</html>

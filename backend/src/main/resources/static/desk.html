@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Librarian desk – Old Reading Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Lora:wght@400;500;600;700&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/desk.js"></script>
+</head>
+<body>
+<div class="page" data-seed="61">
+<div class="wrap">
+  <div id="shell"></div>
+
+  <h1 class="h1">Librarian desk</h1>
+  <p class="lead" id="summary" aria-live="polite">Opening the desk drawer…</p>
+
+  <div id="notLibrarian" hidden class="dashed-box">
+    <h2>This page is for librarians</h2>
+    <p>Members can see their own books, holds and fines on <a href="account.html">My card</a>.</p>
+  </div>
+
+  <div id="deskContent" hidden>
+    <section aria-labelledby="overdueTitle">
+      <h2 id="overdueTitle" class="section-title">Overdue books</h2>
+      <section aria-label="Overdue loans" class="ledger">
+        <div class="margin-line" aria-hidden="true"></div>
+        <div class="holes" aria-hidden="true"><span></span><span></span><span></span></div>
+        <ul class="plain-list" id="overdue"></ul>
+      </section>
+    </section>
+
+    <section aria-labelledby="finesTitle" class="page-section">
+      <h2 id="finesTitle" class="section-title tight">Unpaid fines</h2>
+      <ul class="plain-list" id="fines"></ul>
+    </section>
+
+    <section aria-labelledby="membersTitle" class="page-section">
+      <h2 id="membersTitle" class="section-title">Member cards</h2>
+      <div class="paper table-box">
+        <table class="members-table">
+          <thead><tr><th scope="col">Member</th><th scope="col">Card</th><th scope="col">Books</th><th scope="col">Overdue</th><th scope="col">Unpaid</th><th scope="col">Can borrow?</th><th scope="col">Card status</th></tr></thead>
+          <tbody id="members"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="paper ledger-foot">
+      <p>To lend a book to a member, open the catalog, touch the book, choose the member and press <strong>Lend this book</strong>.</p>
+      <a href="catalog.html" class="btn-outline">Go to the catalog &rarr;</a>
+    </div>
+  </div>
+</div>
+</div>
+</body>
+</html>

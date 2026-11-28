@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalog – Old Reading Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Lora:wght@400;500;600;700&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/catalog.js"></script>
+</head>
+<body>
+<div class="page" data-seed="22">
+<div class="wrap">
+  <div id="shell"></div>
+
+  <h1 class="h1">Find a book</h1>
+  <p class="lead">Type a title or an author, then touch a book to read about it.</p>
+
+  <div class="paper search-bar">
+    <div class="grow">
+      <label for="search" class="label small">Search by title or author</label>
+      <input id="search" class="input" type="search" placeholder="For example: Dickens" autocomplete="off">
+    </div>
+    <div role="group" aria-label="Sections" class="chips" id="chips"></div>
+  </div>
+
+  <div class="catalog-layout">
+    <section aria-label="Books" class="catalog-books">
+      <p class="result-count" aria-live="polite" id="count">Opening the drawers…</p>
+      <div id="noneFound" hidden class="dashed-box" style="margin-bottom:20px">
+        <h2>No books found</h2>
+        <p>Try a shorter word, or choose “All” above.</p>
+      </div>
+      <div class="book-grid" id="grid"></div>
+    </section>
+
+    <aside aria-label="Book details" aria-live="polite" class="catalog-aside" id="aside">
+      <div class="empty-hint">
+        <svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#5B3418" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5c3-1.5 6-1.5 8 0 2-1.5 5-1.5 8 0v14c-3-1.5-6-1.5-8 0-2-1.5-5-1.5-8 0Z"/><path d="M12 5v14"/></svg>
+        <p>Touch any book to open its page here.</p>
+      </div>
+    </aside>
+  </div>
+</div>
+</div>
+</body>
+</html>

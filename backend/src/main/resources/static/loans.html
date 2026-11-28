@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loans – Old Reading Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Lora:wght@400;500;600;700&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/loans.js"></script>
+</head>
+<body>
+<div class="page" data-seed="31">
+<div class="wrap">
+  <div id="shell"></div>
+
+  <h1 class="h1">Loan ledger</h1>
+  <p style="margin:0 0 6px" aria-live="polite" id="summary">Opening the ledger…</p>
+  <p style="margin:0 0 28px" id="rule"></p>
+
+  <div class="filters">
+    <div role="group" aria-label="Show" class="chips" id="filters">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">All loans</button>
+      <button class="chip" type="button" data-filter="overdue" aria-pressed="false">Overdue</button>
+      <button class="chip" type="button" data-filter="mine" aria-pressed="false">Mine</button>
+    </div>
+  </div>
+
+  <section aria-label="Books on loan" class="ledger">
+    <div class="margin-line" aria-hidden="true"></div>
+    <div class="holes" aria-hidden="true"><span></span><span></span><span></span></div>
+    <ul class="plain-list" id="rows"></ul>
+    <p id="allBack" hidden style="margin:24px 0 0;font-family:'IM Fell English',Georgia,serif;font-size:26px">Every book is home again.</p>
+  </section>
+
+  <div class="paper ledger-foot">
+    <p id="footText">Want to lend a book to someone? Open the catalog, touch the book, and press <strong>Lend this book</strong>.</p>
+    <a href="catalog.html" class="btn-outline">Go to the catalog &rarr;</a>
+  </div>
+</div>
+</div>
+</body>
+</html>

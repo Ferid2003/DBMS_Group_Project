@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home – Old Reading Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Lora:wght@400;500;600;700&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/home.js"></script>
+</head>
+<body>
+<div class="page" data-seed="14">
+<div class="wrap">
+  <div id="shell"></div>
+
+  <section class="hero">
+    <div class="hero-text">
+      <p class="hero-date" id="today"></p>
+      <h1 class="h1-hero">Good to see you.<br>What shall we do today?</h1>
+      <p style="margin:0;max-width:520px">Two simple things happen here: finding a book, and lending or returning one. Pick a card below to begin.</p>
+    </div>
+    <div style="flex:0 0 auto;margin:0 auto" id="heroBook"></div>
+  </section>
+
+  <section aria-label="What would you like to do" class="task-cards" id="tasks"></section>
+
+  <section aria-labelledby="glance" class="page-section">
+    <h2 id="glance" class="section-title">Today at a glance</h2>
+    <div class="glance" id="glanceCards"><p class="loading">Counting the shelves…</p></div>
+  </section>
+
+  <section aria-labelledby="coming" class="page-section">
+    <h2 id="coming" class="section-title tight">Books on loan</h2>
+    <ul class="plain-list" id="loanList"><li class="loading">Opening the ledger…</li></ul>
+    <p style="margin:20px 0 0"><a href="loans.html" class="type">See the full loan ledger &rarr;</a></p>
+  </section>
+</div>
+</div>
+</body>
+</html>
